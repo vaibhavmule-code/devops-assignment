@@ -4,6 +4,10 @@ A small Flask REST application packaged with Docker, tested with pytest, validat
 
 ## Project architecture
 
+![DevOps Assignment end-to-end architecture](docs/architecture-diagram.svg)
+
+[Open the architecture diagram](docs/architecture-diagram.svg)
+
 ### CI and delivery flow
 
 ```mermaid
