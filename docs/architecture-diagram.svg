@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+  <linearGradient id="navy" x1="0" x2="1"><stop stop-color="#12345a"/><stop offset="1" stop-color="#245b91"/></linearGradient>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#172b4d}
+    .title{font-size:34px;font-weight:700;fill:white}
+    .section{font-size:23px;font-weight:700;fill:white}
+    .head{font-size:19px;font-weight:700}
+    .body{font-size:16px}
+    .small{font-size:14px;fill:#475569}
+    .panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}
+    .node{fill:#f8fafc;stroke:#64748b;stroke-width:1.7}
+    .blue{fill:#eff6ff;stroke:#2563eb;stroke-width:2}
+    .green{fill:#f0fdf4;stroke:#16a34a;stroke-width:2}
+    .orange{fill:#fff7ed;stroke:#ea580c;stroke-width:2}
+    .purple{fill:#f5f3ff;stroke:#7c3aed;stroke-width:2}
+    .line{stroke:#334155;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    .dash{stroke-dasharray:8 7}
+  </style>
+</defs>
+<rect width="1600" height="1050" fill="#f8fafc"/>
+<rect x="35" y="25" width="1530" height="70" rx="16" fill="url(#navy)"/>
+<text x="800" y="70" text-anchor="middle" class="title">DevOps Assignment — End-to-End Architecture</text>
+
+<!-- CI pipeline -->
+<rect x="35" y="120" width="1530" height="230" rx="18" class="panel"/>
+<rect x="35" y="120" width="1530" height="48" rx="16" fill="url(#navy)"/>
+<text x="800" y="152" text-anchor="middle" class="section">Continuous Integration — GitHub Actions</text>
+<rect x="65" y="205" width="175" height="95" rx="12" class="blue"/>
+<text x="152" y="241" text-anchor="middle" class="head">Developer</text><text x="152" y="269" text-anchor="middle" class="body">Push code</text>
+<rect x="285" y="205" width="190" height="95" rx="12" class="node"/>
+<text x="380" y="241" text-anchor="middle" class="head">GitHub</text><text x="380" y="269" text-anchor="middle" class="body">Repository • main</text>
+<rect x="525" y="190" width="995" height="130" rx="14" fill="#f8fbff" stroke="#2563eb" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="1022" y="218" text-anchor="middle" class="head">Workflow: .github/workflows/ci.yml</text>
+<g>
+ <rect x="555" y="235" width="150" height="62" rx="9" class="blue"/><text x="630" y="260" text-anchor="middle" class="body">Checkout</text><text x="630" y="282" text-anchor="middle" class="small">source code</text>
+ <rect x="735" y="235" width="150" height="62" rx="9" class="blue"/><text x="810" y="260" text-anchor="middle" class="body">Setup Python</text><text x="810" y="282" text-anchor="middle" class="small">3.12</text>
+ <rect x="915" y="235" width="150" height="62" rx="9" class="blue"/><text x="990" y="260" text-anchor="middle" class="body">Install</text><text x="990" y="282" text-anchor="middle" class="small">dependencies</text>
+ <rect x="1095" y="235" width="150" height="62" rx="9" class="green"/><text x="1170" y="260" text-anchor="middle" class="body">Run pytest</text><text x="1170" y="282" text-anchor="middle" class="small">2 endpoint tests</text>
+ <rect x="1275" y="235" width="210" height="62" rx="9" class="orange"/><text x="1380" y="260" text-anchor="middle" class="body">Build Docker image</text><text x="1380" y="282" text-anchor="middle" class="small">devops-assignment:v1</text>
+</g>
+<path d="M240 252 H285" class="line"/><path d="M475 252 H525" class="line"/>
+<path d="M705 266 H735 M885 266 H915 M1065 266 H1095 M1245 266 H1275" class="line"/>
+
+<!-- local kind -->
+<rect x="35" y="390" width="740" height="500" rx="18" class="panel"/>
+<rect x="35" y="390" width="740" height="48" rx="16" fill="#5b45a8"/>
+<text x="405" y="422" text-anchor="middle" class="section">Local Kubernetes Deployment — Kind</text>
+<rect x="75" y="465" width="660" height="390" rx="14" class="purple"/>
+<text x="105" y="500" class="head">Kind cluster: devops-cluster</text>
+<rect x="105" y="530" width="250" height="80" rx="10" class="node"/>
+<text x="230" y="562" text-anchor="middle" class="head">Developer / curl</text><text x="230" y="588" text-anchor="middle" class="small">localhost:8080</text>
+<rect x="420" y="530" width="270" height="80" rx="10" class="blue"/>
+<text x="555" y="562" text-anchor="middle" class="head">Service</text><text x="555" y="588" text-anchor="middle" class="small">devops-service • 80 → 5000</text>
+<path d="M355 570 H420" class="line"/>
+<rect x="275" y="650" width="380" height="75" rx="10" class="blue"/>
+<text x="465" y="681" text-anchor="middle" class="head">Deployment: devops-app</text><text x="465" y="707" text-anchor="middle" class="body">Desired replicas: 2</text>
+<path d="M555 610 V650" class="line"/>
+<rect x="115" y="760" width="250" height="70" rx="10" class="node"/>
+<text x="240" y="788" text-anchor="middle" class="head">Pod 1</text><text x="240" y="812" text-anchor="middle" class="small">Flask + Gunicorn :5000</text>
+<rect x="405" y="760" width="250" height="70" rx="10" class="node"/>
+<text x="530" y="788" text-anchor="middle" class="head">Pod 2</text><text x="530" y="812" text-anchor="middle" class="small">Flask + Gunicorn :5000</text>
+<path d="M420 725 L240 760 M510 725 L530 760" class="line"/>
+<rect x="85" y="625" width="155" height="55" rx="9" class="green"/>
+<text x="162" y="648" text-anchor="middle" class="body">ConfigMap</text><text x="162" y="668" text-anchor="middle" class="small">APP_NAME</text>
+<path d="M240 652 H275" class="line"/>
+<text x="405" y="875" text-anchor="middle" class="small">HTTP readiness/liveness probes: GET /health</text>
+
+<!-- AWS -->
+<rect x="825" y="390" width="740" height="500" rx="18" class="panel"/>
+<rect x="825" y="390" width="740" height="48" rx="16" fill="#c56a16"/>
+<text x="1195" y="422" text-anchor="middle" class="section">AWS Production Deployment</text>
+<rect x="865" y="465" width="660" height="390" rx="14" class="orange"/>
+<rect x="895" y="500" width="260" height="85" rx="10" class="node"/>
+<text x="1025" y="533" text-anchor="middle" class="head">Amazon ECR</text><text x="1025" y="560" text-anchor="middle" class="body">devops-assignment:v1</text>
+<rect x="1210" y="500" width="270" height="85" rx="10" class="blue"/>
+<text x="1345" y="533" text-anchor="middle" class="head">EC2 instance profile</text><text x="1345" y="560" text-anchor="middle" class="small">ECR pull permissions</text>
+<path d="M1155 542 H1210" class="line"/>
+<text x="1182" y="520" text-anchor="middle" class="small">pull image</text>
+<rect x="910" y="625" width="570" height="185" rx="13" class="green"/>
+<text x="1195" y="657" text-anchor="middle" class="head">Amazon EC2 — Ubuntu (public subnet)</text>
+<rect x="955" y="685" width="480" height="90" rx="10" class="node"/>
+<text x="1195" y="719" text-anchor="middle" class="head">Docker container</text>
+<text x="1195" y="746" text-anchor="middle" class="body">Host TCP 80 → container TCP 5000</text>
+<text x="1195" y="795" text-anchor="middle" class="small">Gunicorn WSGI server → Flask API</text>
+<path d="M1345 585 V625" class="line"/>
+<rect x="895" y="825" width="570" height="0" fill="none"/>
+<text x="1195" y="842" text-anchor="middle" class="small">Internet client → Security Group (HTTP :80) → application</text>
+
+<!-- release note / legend -->
+<rect x="35" y="920" width="1530" height="95" rx="16" fill="#eaf0f7" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="65" y="955" class="head">Release flow</text>
+<text x="65" y="985" class="body">GitHub Actions runs CI (test + image build). ECR publishing and EC2 deployment are manual release steps in this project.</text>
+<text x="1530" y="985" text-anchor="end" class="small">Region: ap-south-1 • App port: 5000 • Public EC2 port: 80</text>
+</svg>
